@@ -1,0 +1,46 @@
+<footer class="footer" role="contentinfo">
+    <div class="container">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>Customer Service</h3>
+                <ul>
+                    <li><a href="{{urls.contact}}">Contact Us</a></li>
+                    <li><a href="{{urls.shipping}}">Shipping Information</a></li>
+                    <li><a href="{{urls.returns}}">Returns & Exchanges</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-section">
+                <h3>Company</h3>
+                <ul>
+                    <li><a href="{{urls.about}}">About Us</a></li>
+                    <li><a href="{{urls.careers}}">Careers</a></li>
+                    <li><a href="{{urls.press}}">Press</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-section">
+                <h3>Connect</h3>
+                <ul class="social-links">
+                    {{#if social.facebook}}
+                    <li><a href="{{social.facebook}}" target="_blank" rel="noopener">Facebook</a></li>
+                    {{/if}}
+                    {{#if social.twitter}}
+                    <li><a href="{{social.twitter}}" target="_blank" rel="noopener">Twitter</a></li>
+                    {{/if}}
+                    {{#if social.instagram}}
+                    <li><a href="{{social.instagram}}" target="_blank" rel="noopener">Instagram</a></li>
+                    {{/if}}
+                </ul>
+            </div>
+        </div>
+        
+        <div class="footer-bottom">
+            <p>&copy; {{date format="%Y"}} {{settings.store_name}}. All rights reserved.</p>
+            <div class="footer-legal">
+                <a href="{{urls.privacy}}">Privacy Policy</a>
+                <a href="{{urls.terms}}">Terms of Service</a>
+            </div>
+        </div>
+    </div>
+</footer>

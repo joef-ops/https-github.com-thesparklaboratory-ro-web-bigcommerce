@@ -1,0 +1,52 @@
+{{#partial "page"}}
+<div class="main full">
+    <div id="category-content" data-page-type="category" data-category-id="{{category.id}}">
+        {{!-- Fallback content for SEO/non-JS users --}}
+        <div class="category-header">
+            <h1>{{category.name}}</h1>
+            {{#if category.description}}
+            <div class="category-description">
+                {{{category.description}}}
+            </div>
+            {{/if}}
+        </div>
+        
+        {{#if products}}
+        <div class="product-listing">
+            <div class="product-grid">
+                {{#each products}}
+                <div class="product-card">
+                    <a href="{{url}}">
+                        <img src="{{getImage image 'product_size'}}" alt="{{name}}" loading="lazy">
+                        <h3>{{name}}</h3>
+                        <span class="price">{{price.formatted}}</span>
+                    </a>
+                </div>
+                {{/each}}
+            </div>
+            
+            {{!-- Pagination --}}
+            {{#if pagination}}
+            <nav class="pagination">
+                {{#if pagination.previous}}
+                <a href="{{pagination.previous.url}}" rel="prev">Previous</a>
+                {{/if}}
+                
+                {{#each pagination.links}}
+                <a href="{{url}}" {{#if current}}class="current"{{/if}}>{{label}}</a>
+                {{/each}}
+                
+                {{#if pagination.next}}
+                <a href="{{pagination.next.url}}" rel="next">Next</a>
+                {{/if}}
+            </nav>
+            {{/if}}
+        </div>
+        {{else}}
+        <p>No products found in this category.</p>
+        {{/if}}
+    </div>
+</div>
+{{/partial}}
+
+{{> layout/base}}

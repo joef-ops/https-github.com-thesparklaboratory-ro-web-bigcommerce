@@ -1,0 +1,10 @@
+{{!-- Polyfills for older browsers --}}
+<script>
+    // Basic polyfills for older browsers
+    if (!window.Promise) {
+        document.write('<script src="https://cdn.polyfill.io/v2/polyfill.min.js?features=Promise"><\/script>');
+    }
+    if (!window.fetch) {
+        document.write('<script src="https://cdn.polyfill.io/v2/polyfill.min.js?features=fetch"><\/script>');
+    }
+</script>

@@ -1,0 +1,59 @@
+{
+  "name": "rustoleum-home-stencil-theme",
+  "version": "1.0.0",
+  "description": "BigCommerce Stencil theme for Rustoleum Home",
+  "main": "index.js",
+  "scripts": {
+    "start": "stencil start",
+    "bundle": "stencil bundle",
+    "push": "stencil push",
+    "pull": "stencil pull",
+    "release": "stencil release",
+    "init": "stencil init",
+    "dev": "stencil start --open",
+    "build": "stencil bundle",
+    "lint": "eslint assets/js/**/*.js",
+    "test": "echo \"No tests specified\" && exit 0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/thesparklaboratory/ro-web-bigcommerce.git"
+  },
+  "keywords": [
+    "bigcommerce",
+    "stencil",
+    "theme",
+    "rustoleum",
+    "headless"
+  ],
+  "author": "Rustoleum",
+  "license": "ISC",
+  "devDependencies": {
+    "@babel/core": "^7.28.3",
+    "@babel/preset-env": "^7.28.3",
+    "@babel/preset-react": "^7.27.1",
+    "@bigcommerce/stencil-cli": "^8.10.0",
+    "@svgr/webpack": "^8.1.0",
+    "@types/babel__core": "^7",
+    "@types/babel__preset-env": "^7",
+    "autoprefixer": "^10.4.16",
+    "babel-loader": "^10.0.0",
+    "css-loader": "^7.1.2",
+    "eslint": "^8.57.0",
+    "postcss": "^8.4.32",
+    "sass": "^1.92.0",
+    "sass-loader": "^16.0.5",
+    "style-loader": "^4.0.0",
+    "webpack": "^5.101.3",
+    "webpack-cli": "^6.0.1",
+    "webpack-dev-server": "^5.2.2"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "browserslist": [
+    "> 1%",
+    "last 2 versions",
+    "not dead"
+  ]
+}

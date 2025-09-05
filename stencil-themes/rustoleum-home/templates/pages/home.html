@@ -1,0 +1,32 @@
+{{#partial "page"}}
+<div class="main full">
+    {{!-- This will be handled by React --}}
+    <div id="homepage-content" data-page-type="home">
+        {{!-- Fallback content for SEO/non-JS users --}}
+        <div class="hero-section">
+            <h1>{{ settings.homepage_title }}</h1>
+            <p>{{ settings.homepage_description }}</p>
+        </div>
+        
+        {{!-- Featured Products Fallback --}}
+        {{#if products.featured}}
+        <section class="featured-products">
+            <h2>Featured Products</h2>
+            <div class="product-grid">
+                {{#each products.featured}}
+                <div class="product-card">
+                    <a href="{{url}}">
+                        <img src="{{getImage image 'product_size'}}" alt="{{name}}" loading="lazy">
+                        <h3>{{name}}</h3>
+                        <span class="price">{{price.formatted}}</span>
+                    </a>
+                </div>
+                {{/each}}
+            </div>
+        </section>
+        {{/if}}
+    </div>
+</div>
+{{/partial}}
+
+{{> layout/base}}

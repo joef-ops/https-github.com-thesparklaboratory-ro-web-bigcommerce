@@ -1,0 +1,47 @@
+<header class="header" role="banner">
+    <div class="container">
+        <div class="header-logo">
+            {{#if logo}}
+                <a href="{{urls.home}}">
+                    <img src="{{getImage logo 'logo_size'}}" alt="{{settings.store_logo_alt}}" title="{{settings.store_logo_alt}}">
+                </a>
+            {{else}}
+                <h1 class="header-logo-text">
+                    <a href="{{urls.home}}">{{settings.store_name}}</a>
+                </h1>
+            {{/if}}
+        </div>
+        
+        <nav class="navigation" role="navigation" aria-label="Main Navigation">
+            <ul class="navBar">
+                {{#each categories}}
+                <li class="navBar-item">
+                    <a class="navBar-action" href="{{url}}">{{name}}</a>
+                    {{#if children}}
+                    <ul class="navBar-section">
+                        {{#each children}}
+                        <li class="navBar-item">
+                            <a class="navBar-action" href="{{url}}">{{name}}</a>
+                        </li>
+                        {{/each}}
+                    </ul>
+                    {{/if}}
+                </li>
+                {{/each}}
+            </ul>
+        </nav>
+        
+        <div class="header-actions">
+            {{#if customer}}
+                <a href="{{urls.account}}" class="header-link">My Account</a>
+                <a href="{{urls.logout}}" class="header-link">Sign Out</a>
+            {{else}}
+                <a href="{{urls.login}}" class="header-link">Sign In</a>
+            {{/if}}
+            
+            <a href="{{urls.cart}}" class="header-link cart-link" data-cart-preview>
+                Cart ({{cart.quantity}})
+            </a>
+        </div>
+    </div>
+</header>

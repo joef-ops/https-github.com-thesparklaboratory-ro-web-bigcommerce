@@ -1,0 +1,54 @@
+{{#partial "page"}}
+<div class="main full">
+    <div id="product-content" data-page-type="product" data-product-id="{{product.id}}">
+        {{!-- Fallback content for SEO/non-JS users --}}
+        <div class="product-details-fallback">
+            <div class="product-images">
+                {{#each product.images}}
+                <img src="{{getImage this 'zoom_size'}}" alt="{{../product.name}}" loading="lazy">
+                {{/each}}
+            </div>
+            
+            <div class="product-info">
+                <h1>{{product.name}}</h1>
+                <div class="price">{{product.price.formatted}}</div>
+                
+                {{#if product.description}}
+                <div class="product-description">
+                    {{{product.description}}}
+                </div>
+                {{/if}}
+                
+                {{!-- Basic Add to Cart Form --}}
+                <form action="{{urls.cart}}" method="post" enctype="multipart/form-data" data-cart-item-add>
+                    <input type="hidden" name="action" value="add">
+                    <input type="hidden" name="product_id" value="{{product.id}}">
+                    
+                    {{#each product.options}}
+                    <div class="form-field">
+                        <label>{{display_name}}</label>
+                        {{#if (isEqual type 'swatch')}}
+                            {{#each values}}
+                            <input type="radio" name="attribute[{{../id}}]" value="{{id}}" {{#if @first}}checked{{/if}}>
+                            <label>{{label}}</label>
+                            {{/each}}
+                        {{else}}
+                            <select name="attribute[{{id}}]">
+                                {{#each values}}
+                                <option value="{{id}}">{{label}}</option>
+                                {{/each}}
+                            </select>
+                        {{/if}}
+                    </div>
+                    {{/each}}
+                    
+                    <input type="number" name="qty[]" value="1" min="1">
+                    <button type="submit">Add to Cart</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{{/partial}}
+
+{{> layout/base}}
